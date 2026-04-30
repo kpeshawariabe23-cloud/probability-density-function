@@ -1,7 +1,7 @@
-**Name:** Naman Bansal
-**Roll No:** 102303496
+﻿**Name:** Keshav Peshawaria
+**Roll No:** 102303502
 
-# 🚀 Learning PDF using GAN
+# ðŸš€ Learning PDF using GAN
 
 Hey there! Welcome to my Advanced Mathematics assignment. The goal of this project was pretty interesting: instead of just assuming a probability distribution has a standard shape (like a Bell curve or an exponential distribution), what if we could use a Generative Adversarial Network (GAN) to *learn* the shape of the distribution straight from the data?
 
@@ -9,27 +9,27 @@ That's exactly what this repo does. We take some real-world air quality data, ap
 
 ---
 
-## 📊 The Data
+## ðŸ“Š The Data
 
-For this experiment, I used the **India Air Quality Data** (specifically focusing on Nitrogen Dioxide, or `no2` concentrations in µg/m³). 
+For this experiment, I used the **India Air Quality Data** (specifically focusing on Nitrogen Dioxide, or `no2` concentrations in Âµg/mÂ³). 
 You can grab the original dataset [here](https://www.kaggle.com/datasets/shrutibhargava94/india-air-quality-data).
 
 After cleaning up the missing values, I ended up with **419,509** valid data points.
 
 ---
 
-## 🛠️ How It Works (The Methodology)
+## ðŸ› ï¸ How It Works (The Methodology)
 
 ### 1. Custom Transformation
-To make things a bit more challenging, I didn't just feed the raw NO₂ data into the GAN. I transformed it using a unique sinusoidal function derived from my roll number (`102303496`). 
+To make things a bit more challenging, I didn't just feed the raw NOâ‚‚ data into the GAN. I transformed it using a unique sinusoidal function derived from my roll number (`102303502`). 
 
 Here's the math behind it:
-- **`r`** = 102303496
-- **`a_r`** = 0.5 × (r mod 7) = **0.5**
-- **`b_r`** = 0.3 × (r mod 5 + 1) = **0.6**
+- **`r`** = 102303502
+- **`a_r`** = 0.5 Ã— (r mod 7) = **0.5**
+- **`b_r`** = 0.3 Ã— (r mod 5 + 1) = **0.6**
 
 So, every original data point `x` gets shifted like this:
-> **z = x + 0.5 × sin(0.6 × x)**
+> **z = x + 0.5 Ã— sin(0.6 Ã— x)**
 
 This little sine wave perturbation adds some neat wobbles to the data's shape without completely destroying the original distribution.
 
@@ -50,7 +50,7 @@ Once the GAN was trained, I asked the generator to create 20,000 brand-new sampl
 
 ---
 
-## 📈 The Results
+## ðŸ“ˆ The Results
 
 So, how did it do? Honestly, pretty well! 
 
@@ -65,21 +65,21 @@ Here are the hard numbers comparing the original transformed data and the fake d
 The means are fairly close, which tells me the generator successfully figured out where the center of the data should be. The standard deviation is slightly lower for the generated data, meaning the GAN captured the main cluster of data perfectly but might be missing a few of the extreme outliers.
 
 ### Visualizing the PDF
-Here’s what the learned distribution looks like alongside the training loss:
+Hereâ€™s what the learned distribution looks like alongside the training loss:
 
 ![GAN PDF Result](gan_pdf_result.png)
 
 If you look at the **left graph**, the red curve (the KDE of our GAN samples) tracks the blue histogram (the real data) beautifully. It nails the sharp peak on the left and the long tail stretching to the right.
-On the **right graph**, you can see the loss curves. They stabilize nicely—the discriminator hovers around 1.38, and the generator around 0.69, which is exactly what we want to see in a healthy, balanced GAN.
+On the **right graph**, you can see the loss curves. They stabilize nicelyâ€”the discriminator hovers around 1.38, and the generator around 0.69, which is exactly what we want to see in a healthy, balanced GAN.
 
 ### Direct Comparison
 ![GAN Comparison](gan_comparison.png)
 
-This overlay really shows off the results. The GAN (salmon color) matches the bulk of the real data (blue) almost perfectly. It’s super satisfying to see a neural network learn a complex, skewed distribution without us ever giving it an equation for the curve!
+This overlay really shows off the results. The GAN (salmon color) matches the bulk of the real data (blue) almost perfectly. Itâ€™s super satisfying to see a neural network learn a complex, skewed distribution without us ever giving it an equation for the curve!
 
 ---
 
-## 💻 Try It Yourself
+## ðŸ’» Try It Yourself
 
 Want to run the code on your machine? It's super easy.
 
