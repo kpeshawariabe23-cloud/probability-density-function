@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import numpy as np
 import torch
 import torch.nn as nn
@@ -7,8 +7,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
 
-ROLL = 102303496
-DATA_FILE = r"C:\Users\NAMAN BANSAL\Desktop\Predictive_assignments\Advance_Mathematics_part_1-main\data.csv"
+ROLL = 102303502
+DATA_FILE = r"C:\Users\Keshav Peshawaria\Desktop\Predictive_assignments\Advance_Mathematics_part_1-main\data.csv"
 
 df = pd.read_csv(DATA_FILE, low_memory=False, encoding='latin1')
 x = df['no2'].dropna().values.astype(np.float32)
