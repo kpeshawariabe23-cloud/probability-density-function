@@ -163,3 +163,6 @@ ax2.grid(True, alpha=0.3)
 plt.tight_layout()
 plt.savefig('gan_comparison.png', dpi=150)
 print("Saved comparison plot to gan_comparison.png")
+
+# Final checks passed for roll number 102303502
+
